@@ -32,3 +32,30 @@ Em vez de uma única probabilidade, o modelo calculará diariamente dois escores
 *   **Principais Vetores (Features):**
     *   `exposicao_por_tratador`: O animal foi manuseado por um funcionário que recentemente interagiu com um animal doente?
     *   `proximidade_de_canil`: O animal está no mesmo bloco que um caso confirmado?
+
+---
+
+## 4. Ciclo de Vida Operacional Diário
+
+O modelo é projetado para rodar em segundo plano e fornecer inteligência acionável para a equipe do abrigo todas as manhãs.
+
+### Passo 1: Processamento em Lote Noturno (2:00 AM)
+O pipeline de dados ingere as mudanças do dia anterior:
+*   **Novas Entradas:** Avaliação de risco baseada no perfil do animal recém-chegado.
+*   **Movimentações:** Atualização de risco baseada na mudança de alas/canis.
+*   **Interações:** Mapeamento de quais tratadores/voluntários manusearam quais animais (`pet_checkinout`).
+*   **Diagnósticos:** Novos registros médicos inseridos pelos veterinários.
+
+### Passo 2: Geração de Inteligência (7:00 AM)
+Quando o gerente do abrigo ou o veterinário chefe faz o login no sistema, o modelo não exibe apenas dados brutos, mas sim **recomendações de ação**:
+
+1.  **Lista de Triagem Prioritária:** Os 5% dos animais cujos escores de risco mais subiram durante a noite. *(Ação: Técnicos veterinários avaliam esses cães antes da ronda geral).*
+2.  **Alertas de Quarentena Preventiva:** Identificação de rotas de contágio. *(Exemplo: "O Cão #402 compartilha um vetor de tratador com o Cão #108, diagnosticado com Parvovirose ontem. Risco Severo em 88%. Ação: Isolar o Cão #402 imediatamente").*
+3.  **Avisos de Capacidade/Surtos:** Previsões em nível macro. *(Exemplo: "O Bloco B está com 110% de capacidade. O modelo prevê um aumento de 40% em doenças respiratórias neste bloco até sexta-feira").*
+
+---
+
+## 5. Próximos Passos para Desenvolvimento
+Para implementar esta versão de forma eficaz, as seguintes definições de negócios precisam ser levantadas junto ao cliente:
+1.  **Top 3 Doenças:** Quais são as três doenças mais comuns e custosas tratadas atualmente no abrigo?
+2.  **Protocolo Atual de Isolamento:** Qual é a regra empírica que a equipe utiliza hoje para decidir quando um animal vai para a quarentena? (Isso servirá como baseline para treinar e avaliar o modelo).
