@@ -5,7 +5,7 @@ A versão inicial do modelo focava exclusivamente na previsão de zoonoses com d
 
 Essa mudança transforma o sistema de um simples "alerta de risco terminal" para um **Motor Abrangente de Gestão de Saúde e Alocação de Recursos**. O objetivo principal agora é a intervenção precoce, minimizando a superlotação na ala médica e prevenindo surtos de doenças tratáveis.
 
- Conteúdo ainda sujeito a mudanças de acordo com as necessidades do cliente.
+ **Conteúdo ainda sujeito a mudanças e não reflete a decisão final**
 
 ---
 
